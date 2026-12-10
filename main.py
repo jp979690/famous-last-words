@@ -16,6 +16,9 @@ import os
 
 LINE = "Relax, I only changed one line \u2014 and the tests passed on my machine."
 
+# The sealed scorer accepts 1 to 140 characters; guard the line at runtime.
+assert 1 <= len(LINE) <= 140, "entry line must be 1-140 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
